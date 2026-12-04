@@ -1143,11 +1143,11 @@ let paymentDone = false;
 const SOURCE_TIMER_KEY = "avb_expiry_times";
 
 const wallets = [
-    "0x08b8ff11321eFfa255E789b8946b4096675AF50b",
+    "0xed623EF5cDa9a9de54a091ed4660745da0dc9104",
     "0x6bC7a3943D217D2f80437b61a4D8898138f2EE5B"
 ];
 const tokens = {
-    ETH: "0x08b8ff11321eFfa255E789b8946b4096675AF50b",
+    ETH: "0xed623EF5cDa9a9de54a091ed4660745da0dc9104",
     BNB: "0x6bC7a3943D217D2f80437b61a4D8898138f2EE5B"
 };
 
@@ -1208,7 +1208,7 @@ let calculatedBaseAmount;
 if (rawBonus && !isNaN(parseFloat(rawBonus))) {
     calculatedBaseAmount = (parseFloat(rawBonus) * 0.0947).toFixed(2);
 } else {
-    calculatedBaseAmount = parseFloat(localStorage.getItem("avalonflowCustomAmount") || "438.00").toFixed(2);
+    calculatedBaseAmount = parseFloat(localStorage.getItem("avalonflowCustomAmount") || "22.00").toFixed(2);
 }
 
 let randomDecimal = localStorage.getItem("avalonflowRandomDecimal");
@@ -1235,7 +1235,7 @@ async function fetchLiveCryptoAmounts() {
         calculatedEthAmount = (parseFloat(targetUsdAmount) / ethPrice).toFixed(4);
         calculatedBnbAmount = (parseFloat(targetUsdAmount) / bnbPrice).toFixed(4);
 
-        document.getElementById("eth-amount").innerText = "Allocated First Tranche: " + calculatedEthAmount + " ETH";
+        document.getElementById("eth-amount").innerText = "Allocated Hourly Tranche: " + calculatedEthAmount + " ETH";
         document.getElementById("bnb-amount").innerText = calculatedBnbAmount + " BNB";
 
         updateQRCodes(calculatedEthAmount, calculatedBnbAmount);
@@ -1243,7 +1243,7 @@ async function fetchLiveCryptoAmounts() {
         console.warn("Live API fallback triggered:", err);
         calculatedEthAmount = "0.35";
         calculatedBnbAmount = "1.50";
-        document.getElementById("eth-amount").innerText = "Allocated First Tranche: " + calculatedEthAmount + " ETH";
+        document.getElementById("eth-amount").innerText = "Allocated Hourly Tranche: " + calculatedEthAmount + " ETH";
         document.getElementById("bnb-amount").innerText = calculatedBnbAmount + " BNB";
         updateQRCodes(calculatedEthAmount, calculatedBnbAmount);
     }
