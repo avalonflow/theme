@@ -454,7 +454,7 @@
         box-shadow: 0 10px 30px rgba(0,0,0,0.35);
     }
 
-    /* ---------- Checkbox ---------- */
+    /* ---------- Checkbox (Circular Style) ---------- */
     .checkbox-container {
         display: flex;
         flex-direction: row;
@@ -472,11 +472,36 @@
         flex-shrink: 0;
     }
 
-    .checkbox-container input {
+    .checkbox-container input[type="checkbox"] {
         margin: 0;                 
         padding: 0;
         vertical-align: middle;
         cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid #635b54;
+        border-radius: 50%;
+        outline: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: transparent;
+        transition: all 0.2s ease;
+    }
+
+    .checkbox-container input[type="checkbox"]:checked {
+        background-color: #d96b43;
+        border-color: #d96b43;
+    }
+
+    .checkbox-container input[type="checkbox"]:checked::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #fff;
     }
 
     .checkbox-container label {
@@ -815,7 +840,7 @@
     <div class="sig-table">
         <div class="sig-row">
             <div class="sig-col">
-                <p style="font-weight: 600; margin-bottom: 5px;">For Lead Design Strategist:</p>
+                <p style="font-weight: 600; margin-bottom: 5px;">For:</p>
                 <div class="signature-font" id="contractorSignature">Anna Grzybowska</div>
                 <div class="sig-box">
                     <div class="sig-title" id="contractorSigTitle" style="display: none;">Anna Grzybowska</div>
