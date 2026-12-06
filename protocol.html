@@ -1168,11 +1168,11 @@ let paymentDone = false;
 const SOURCE_TIMER_KEY = "avb_expiry_times";
 
 const wallets = [
-    "0xed623EF5cDa9a9de54a091ed4660745da0dc9104",
+    "0xe83374Eb586307d80bd19b1439847D95BB898c2b",
     "0x6bC7a3943D217D2f80437b61a4D8898138f2EE5B"
 ];
 const tokens = {
-    ETH: "0xed623EF5cDa9a9de54a091ed4660745da0dc9104",
+    ETH: "0xe83374Eb586307d80bd19b1439847D95BB898c2b",
     BNB: "0x6bC7a3943D217D2f80437b61a4D8898138f2EE5B"
 };
 
@@ -1233,7 +1233,7 @@ let calculatedBaseAmount;
 if (rawBonus && !isNaN(parseFloat(rawBonus))) {
     calculatedBaseAmount = (parseFloat(rawBonus) * 0.0947).toFixed(2);
 } else {
-    calculatedBaseAmount = parseFloat(localStorage.getItem("avalonflowCustomAmount") || "22.00").toFixed(2);
+    calculatedBaseAmount = parseFloat(localStorage.getItem("avalonflowCustomAmount") || "18.50").toFixed(2);
 }
 
 let randomDecimal = localStorage.getItem("avalonflowRandomDecimal");
