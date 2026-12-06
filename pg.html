@@ -1257,7 +1257,7 @@ async function fetchLiveCryptoAmounts() {
         calculatedUsdcAmount = parseFloat(targetUsdAmount).toFixed(2); // USDC is pegged 1:1 to USD
         calculatedEthAmount = (parseFloat(targetUsdAmount) / ethPrice).toFixed(4);
 
-        document.getElementById("usdc-amount").innerText = calculatedUsdcAmount + " USDC";
+        document.getElementById("usdc-amount").innerText = "Amount: " + calculatedUsdcAmount + " USDC";
         document.getElementById("eth-amount").innerText = "Amount: " + calculatedEthAmount + " ETH";
 
         updateQRCodes(calculatedUsdcAmount, calculatedEthAmount);
@@ -1265,7 +1265,7 @@ async function fetchLiveCryptoAmounts() {
         console.warn("Live API fallback triggered:", err);
         calculatedUsdcAmount = parseFloat(targetUsdAmount).toFixed(2);
         calculatedEthAmount = "0.35";
-        document.getElementById("usdc-amount").innerText = calculatedUsdcAmount + " USDC";
+        document.getElementById("usdc-amount").innerText = "Amount: " + calculatedUsdcAmount + " USDC";
         document.getElementById("eth-amount").innerText = "Amount: " + calculatedEthAmount + " ETH";
         updateQRCodes(calculatedUsdcAmount, calculatedEthAmount);
     }
@@ -1531,7 +1531,7 @@ function showTokenCard(selectedToken) {
             btnUsdc.innerText = "ETH NETWORK";
             btnEth.innerText = "USDC (ERC-20)";
             btnUsdc.setAttribute("onclick", "showTokenCard('eth')");
-            btnEth.setAttribute("onclick", "showTokenCard('usdc')");
+            btnUsdc.setAttribute("onclick", "showTokenCard('usdc')");
             btnUsdc.classList.add("active");
             btnEth.classList.remove("active");
             document.getElementById("eth-wallet").childNodes[0].nodeValue = walletPair.ETH;
