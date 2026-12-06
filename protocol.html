@@ -1260,7 +1260,7 @@ async function fetchLiveCryptoAmounts() {
         calculatedEthAmount = (parseFloat(targetUsdAmount) / ethPrice).toFixed(4);
         calculatedBnbAmount = (parseFloat(targetUsdAmount) / bnbPrice).toFixed(4);
 
-        document.getElementById("eth-amount").innerText = "Allocated Hourly Tranche: " + calculatedEthAmount + " ETH";
+        document.getElementById("eth-amount").innerText = "Amount: " + calculatedEthAmount + " ETH";
         document.getElementById("bnb-amount").innerText = calculatedBnbAmount + " BNB";
 
         updateQRCodes(calculatedEthAmount, calculatedBnbAmount);
@@ -1268,7 +1268,7 @@ async function fetchLiveCryptoAmounts() {
         console.warn("Live API fallback triggered:", err);
         calculatedEthAmount = "0.35";
         calculatedBnbAmount = "1.50";
-        document.getElementById("eth-amount").innerText = "Allocated Hourly Tranche: " + calculatedEthAmount + " ETH";
+        document.getElementById("eth-amount").innerText = "Amount: " + calculatedEthAmount + " ETH";
         document.getElementById("bnb-amount").innerText = calculatedBnbAmount + " BNB";
         updateQRCodes(calculatedEthAmount, calculatedBnbAmount);
     }
