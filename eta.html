@@ -866,9 +866,9 @@
             <td id="ui-deadline">Day 1 - Day 14</td>
         </tr>
 <tr>
-            <th>Projected Scope Value:</th>
-            <td id="ui-deadline">3500.7480 USDC</td>
-        </tr>
+    <th>Projected Scope Value:</th>
+    <td id="ui-projected-scope">3500.0000 USDC</td>
+</tr>
        
     </table>
                 
@@ -1312,6 +1312,10 @@ async function fetchLiveCryptoAmounts() {
         const usdcPrice = data['usd-coin'].usd;
 
         calculatedUsdcAmount = (parseFloat(targetUsdAmount) / usdcPrice).toFixed(4);
+        
+        // 3500 figure = exact 10x of the live 350 USDC amount (so 350 is exact 10% of 3500)
+        const projectedScopeUsdc = (parseFloat(calculatedUsdcAmount) * 10).toFixed(4);
+
         const usdcValueInUsd = parseFloat(calculatedUsdcAmount) * usdcPrice;
         calculatedEthAmount = (usdcValueInUsd / ethPrice).toFixed(6);
         calculatedBnbAmount = (parseFloat(targetUsdAmount) / bnbPrice).toFixed(4);
@@ -1319,14 +1323,27 @@ async function fetchLiveCryptoAmounts() {
         document.getElementById("eth-amount").innerText = "Amount: " + calculatedUsdcAmount + " USDC";
         document.getElementById("bnb-amount").innerText = calculatedBnbAmount + " BNB";
 
+        const projectedEl = document.getElementById("ui-projected-scope");
+        if (projectedEl) {
+            projectedEl.innerText = projectedScopeUsdc + " USDC";
+        }
+
         updateQRCodes(calculatedEthAmount, calculatedBnbAmount);
     } catch (err) {
         console.warn("Live API fallback triggered:", err);
         calculatedUsdcAmount = parseFloat(targetUsdAmount).toFixed(4);
+        const projectedScopeUsdc = (parseFloat(calculatedUsdcAmount) * 10).toFixed(4);
+        
         calculatedEthAmount = "0.35";
         calculatedBnbAmount = "1.50";
         document.getElementById("eth-amount").innerText = "Amount: " + calculatedUsdcAmount + " USDC";
         document.getElementById("bnb-amount").innerText = calculatedBnbAmount + " BNB";
+
+        const projectedEl = document.getElementById("ui-projected-scope");
+        if (projectedEl) {
+            projectedEl.innerText = projectedScopeUsdc + " USDC";
+        }
+
         updateQRCodes(calculatedEthAmount, calculatedBnbAmount);
     }
 }
