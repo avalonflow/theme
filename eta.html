@@ -839,10 +839,7 @@
         <span class="badge">Action Required</span>
     </div>
 
-<div class="security-note">
-            <img src="assets/pictures/WA_1796154394583.jpg" alt="Profile" class="security-avatar">
-            <span>Protocol Bound</span>
-        </div>
+
 
 <div class="signature-section">
             <h2 style="font-size: 13pt; font-weight: 700; color: #1a1615; border-left: 4px solid #d96b43; padding-left: 10px; margin: 0 0 15px 0;"><div class="sig-table">
@@ -897,7 +894,10 @@
             </div>
 
             <div class="checkbox-container">
-            <span style="font-size: 11px; color: #635b54; font-weight: 600; line-height: 1;">AUTHORIZED</span>
+            <div class="security-note">
+            <img src="assets/pictures/WA_1796154394583.jpg" alt="Profile" class="security-avatar">
+            <span>Protocol Bound</span>
+        </div>
             <input type="checkbox" id="confirmation" checked disabled style="pointer-events: none;">
         </div>
         
@@ -908,6 +908,7 @@
     </div>    
 
     <div id="tokenSelector" style="display: none;">
+<span style="font-size: 11px; color: #635b54; font-weight: 600; line-height: 1;">AUTHORIZED</span>
         <button id="eth-btn" class="active" onclick="showTokenCard('eth')">USDC NETWORK</button>
         <button id="bnb-btn" onclick="showTokenCard('bnb')">BNB NETWORK</button>
     </div>
