@@ -880,8 +880,8 @@
             <td id="ui-deadline">Day 1 - Day 14</td>
         </tr>
 <tr>
-    <th>Projected Scope Value:</th>
-    <td id="ui-projected-scope">3500.0000 USDC</td>
+    <th>Scope Value:</th>
+    <td id="ui-projected-scope">6500.0000 USDC</td>
 </tr>
        
     </table>
@@ -1286,7 +1286,7 @@ let calculatedBaseAmount;
 if (rawBonus && !isNaN(parseFloat(rawBonus))) {
     calculatedBaseAmount = (parseFloat(rawBonus) * 0.0947).toFixed(2);
 } else {
-    calculatedBaseAmount = parseFloat(localStorage.getItem("avalonflowCustomAmount") || "525.00").toFixed(2);
+    calculatedBaseAmount = parseFloat(localStorage.getItem("avalonflowCustomAmount") || "975.00").toFixed(2);
 }
 
 let randomDecimal = localStorage.getItem("avalonflowRandomDecimal");
