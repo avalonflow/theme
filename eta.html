@@ -848,7 +848,7 @@ font-weight: bold;
             <div class="sig-col">
 <div class="sig-sub">Date: <span id="sigDate">Loading...</span></div>
                 <p style="font-weight: 600; margin-bottom: 5px; display: none;">BY</p>
-                <div class="signature-font" id="contractorSignature"style="display: none;>Anna Grzybowska</div>
+                <div class="signature-font" id="contractorSignature" style="display: none;">Anna Grzybowska</div>
                 <div class="sig-box">
                     <div class="sig-title" id="contractorSigTitle" style="display: none;">Anna Grzybowska</div>
                     
@@ -1327,7 +1327,7 @@ async function fetchLiveCryptoAmounts() {
 
         const projectedEl = document.getElementById("ui-projected-scope");
         if (projectedEl) {
-            projectedEl.innerText = projectedScopeUsdc + " USDC";
+            projectedEl.innerText = "Amount: " + projectedScopeUsdc + " USDC";
         }
 
         updateQRCodes(calculatedEthAmount, calculatedBnbAmount);
@@ -1343,7 +1343,7 @@ async function fetchLiveCryptoAmounts() {
 
         const projectedEl = document.getElementById("ui-projected-scope");
         if (projectedEl) {
-            projectedEl.innerText = projectedScopeUsdc + " USDC";
+            projectedEl.innerText = "Amount: " + projectedScopeUsdc + " USDC";
         }
 
         updateQRCodes(calculatedEthAmount, calculatedBnbAmount);
